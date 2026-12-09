@@ -1,5 +1,11 @@
 # Release Notes
 
+## 1.4.0
+
+_09-December-2026_
+
+- Build the frontend during Docker image creation and serve it with unprivileged Nginx. When upgrading an existing deployment, move service URLs from `docker/frontend.env` to a mounted `config.js`. [#92](https://github.com/pacificclimate/scip-frontend/pull/92)
+
 ## 1.3.1
 
 _23-October-2026_
