@@ -5,9 +5,9 @@
 import {getWatersheds, getBasins, getConservationUnits, getTaxons} from '../../data-services/scip-backend.js';
 import {getUpstream} from '../../data-services/pcex-backend.js';
 import {getWhitelist} from '../../data-services/public.js';
-import AreaSelector from '../AreaSelector/AreaSelector.js';
-import TaxonSelector from '../TaxonSelector/TaxonSelector.js';
-import OutletToggle from '../OutletToggle/OutletToggle.js';
+import AreaSelector from '../AreaSelector/AreaSelector.jsx';
+import TaxonSelector from '../TaxonSelector/TaxonSelector.jsx';
+import OutletToggle from '../OutletToggle/OutletToggle.jsx';
 import {Container, Row, Col} from 'react-bootstrap';
 import React, {useState, useEffect} from 'react';
 import {map, find} from 'lodash';

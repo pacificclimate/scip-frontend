@@ -25,6 +25,9 @@ npm start
 Open http://localhost:3000/. After editing `public/config.js`, refresh the browser
 to load the updated settings. Some PCIC services require access to the PCIC VPN.
 
+Run the test suite with `npm test` or use `npm run test:watch` during development.
+`npm run build` writes the production site to `dist/`.
+
 ## How to set up the SCIP frontend and API on bare metal on your workstation
 
 If you need a more self-contained or customizable development environment, perhaps with custom data, you can set up the backend SCIP API on your workstation.
@@ -87,8 +90,9 @@ Supported settings in `window.__SCIP_CONFIG__` are `REACT_APP_PCEX_API_URL`,
 `REACT_APP_SCIP_API_URL`, `REACT_APP_NCWMS_URL`,
 `REACT_APP_BC_BASE_MAP_TILES_URL`, `REACT_APP_EEZ_GEOJSON_URL`,
 `REACT_APP_BASE_MAP`, `PUBLIC_URL`, and `REACT_APP_VERSION`.
-`PUBLIC_URL` controls public data/help links; bundle and HTML asset paths stay
-relative, as specified by `homepage` in `package.json`.
+`PUBLIC_URL` controls public data and help links. Vite keeps bundle and HTML
+asset paths relative so the same image can serve `/` or be mounted behind a
+proxy that strips a path prefix such as `/scip/app/`.
 
 To select a different config file at Compose startup, set `SCIP_CONFIG_FILE`:
 

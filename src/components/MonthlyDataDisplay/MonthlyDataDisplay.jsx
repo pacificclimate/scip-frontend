@@ -9,8 +9,8 @@ import _ from 'lodash';
 import { annualCycleDataRequest } from '../../data-services/pcex-backend.js';
 import { noGraphMessage, noCommasExperiment } from '../../helpers/GraphHelpers.js';
 import useStore from '../../store/useStore.js';
-import AnnualCycleGraph from '../AnnualCycleGraph/AnnualCycleGraph.js';
-import VariableSelector from '../selectors/VariableSelector.js';
+import AnnualCycleGraph from '../AnnualCycleGraph/AnnualCycleGraph.jsx';
+import VariableSelector from '../selectors/VariableSelector.jsx';
 
 function MonthlyDataDisplay({
   region, rasterMetadata, model, emission,

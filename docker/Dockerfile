@@ -10,10 +10,9 @@ RUN chown node:node /app && \
     test "$(npm --version | cut -d. -f1)" = "12"
 
 # Cache dependencies independently of application source changes.
-COPY --chown=node:node package.json package-lock.json ./
+COPY --chown=node:node .npmrc package.json package-lock.json ./
 USER node
-# PCIC component libraries are direct Git dependencies.
-RUN npm ci --allow-git=root
+RUN npm ci
 COPY --chown=node:node . .
 
 ARG REACT_APP_VERSION
@@ -21,7 +20,7 @@ RUN npm run build
 
 FROM nginx/nginx-unprivileged:stable-alpine AS runtime
 
-COPY --from=build /app/build /usr/share/nginx/html
+COPY --from=build /app/dist /usr/share/nginx/html
 COPY docker/frontend.conf /etc/nginx/conf.d/default.conf
 
 USER nginx

@@ -7,8 +7,8 @@ import React, { useState, useEffect } from 'react';
 import { longTermAverageDataRequest } from '../../data-services/pcex-backend.js';
 import useStore from '../../store/useStore.js';
 import { noGraphMessage, noCommasExperiment } from '../../helpers/GraphHelpers.js';
-import LongTermAverageGraph from '../LongTermAverageGraph/LongTermAverageGraph.js';
-import VariableSelector from '../selectors/VariableSelector.js';
+import LongTermAverageGraph from '../LongTermAverageGraph/LongTermAverageGraph.jsx';
+import VariableSelector from '../selectors/VariableSelector.jsx';
 
 function YearlyDataDisplay({
   region, rasterMetadata, model, emission,

@@ -2,7 +2,7 @@
 
 import Select from 'react-select'
 import React from 'react'
-import InfoPopup from '../InfoPopup/InfoPopup.js'
+import InfoPopup from '../InfoPopup/InfoPopup.jsx'
 
 
 function AreaSelector({regionNames, onChange, currentRegion, kind}) {

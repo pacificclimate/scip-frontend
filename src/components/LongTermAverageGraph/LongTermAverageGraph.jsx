@@ -8,7 +8,7 @@ import Plotly from 'plotly.js-dist-min';
 import createPlotlyComponent from 'react-plotly.js/factory';
 import { makeGraphData } from '../../helpers/GraphHelpers.js';
 import { unravelObject } from '../../helpers/APIDataHelpers.js';
-import GraphDownloadButton from '../GraphDownloadButton/GraphDownloadButton.js';
+import GraphDownloadButton from '../GraphDownloadButton/GraphDownloadButton.jsx';
 
 // this piecewise loading of plotly avoids an issue where loading
 // the whole thing at once crashes npm due to memory issues.
