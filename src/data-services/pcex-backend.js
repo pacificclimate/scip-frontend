@@ -2,26 +2,19 @@ import config from '../config.js';
 // This file contains functions that make data requests of the
 // PCEX API, as well as helper functions that format parameters for or
 // responses from the API.
-import axios from 'axios';
+import { fetchAreaJSON, fetchJSON } from './requests.js';
 import {map, keys, pick} from 'lodash';
-import {geoJSONtoWKT, MAXAREALENGTH} from '../helpers/GeographyHelpers.js';
+import {geoJSONtoWKT} from '../helpers/GeographyHelpers.js';
 import _ from 'lodash';
 
 
-// Functions for accessing the multimeta API, which returns a list of
-// available datafiles, and some metadata about each one
+// The multimeta API lists available netCDF raster files and what each
+// contains. Other PCEX endpoints use these file identifiers to retrieve data.
 
 export function getMultimeta(ensemble="scip_bccoast_ungauged_fraser") {
-    // returns the results of the multimeta API call - a list of available
-    // netCDF raster data files and what data each contains
-    // other API calls can be made to access this data.
-    return axios.get(
-    config.REACT_APP_PCEX_API_URL + "/multimeta",
-        {
-            params: { ensemble_name: ensemble}
-        }
-    )
-    .then(response => response.data);
+    return fetchJSON(`${config.REACT_APP_PCEX_API_URL}/multimeta`, {
+        ensemble_name: ensemble,
+    });
 }
 
 export function flattenMultimeta(response) {
@@ -57,16 +50,10 @@ export function flattenMultimeta(response) {
 
 // get more information on a dataset, so that it can be displayed on the map.
 export function getMetadata(dataset) {
-    return axios.get(
-    config.REACT_APP_PCEX_API_URL + "/metadata",
-    {
-      params: {
+    return fetchJSON(`${config.REACT_APP_PCEX_API_URL}/metadata`, {
         model_id: dataset,
-        extras: "filepath",
-      }
-    }
-  )
-  .then(response => response.data);
+        extras: 'filepath',
+    });
 }
 
 // the metadata API returns an object with a single attribute whose key is the file_id
@@ -98,119 +85,42 @@ export function flattenMetadata(response) {
 
 export function annualCycleDataRequest(area, datafile, variable) {
     const wkt = geoJSONtoWKT(area);
-    if (area && wkt.length > MAXAREALENGTH) {
-        // send a POST reqiest to accomodate long area string
-        const formData = new FormData();
-        formData.append('id_', datafile);
-        formData.append('area', wkt);
-        formData.append('variable', variable);
-        return axios.post(
-            `${config.REACT_APP_PCEX_API_URL}/timeseries`,
-            formData
-        ).then(response => response.data);
-    }
-    else {
-        //send a GET request
-        return axios.get(
-            `${config.REACT_APP_PCEX_API_URL}/timeseries`, {
-                params: {
-                    id_: datafile,
-                    area: wkt,
-                    variable: variable,
-                }
-            }
-        ).then(response=> response.data);
-    }
-
+    const params = { id_: datafile, area: wkt, variable };
+    return fetchAreaJSON(`${config.REACT_APP_PCEX_API_URL}/timeseries`, params, wkt);
 }
 
 export function longTermAverageDataRequest(area, variable, model,
                                            emission, timescale, 
                                            time, ensemble_name="scip_bccoast_ungauged_fraser") {
     const wkt = geoJSONtoWKT(area);
-    if (area && wkt.length > MAXAREALENGTH) {
-        // send a POST reqiest to accomodate long area string
-        const formData = new FormData();
-        formData.append('ensemble_name', ensemble_name);
-        formData.append('model', model);
-        formData.append('variable', variable);
-        formData.append('emission', emission);
-        formData.append('timescale', timescale);
-        formData.append('time', time);
-        formData.append('area', wkt);
-        return axios.post(
-            `${config.REACT_APP_PCEX_API_URL}/data`,
-            formData
-        ).then(response => response.data);
-    }
-    else {
-        //send a GET request
-        return axios.get(
-            `${config.REACT_APP_PCEX_API_URL}/data`, {
-                params: {
-                    ensemble_name,
-                    model,
-                    variable,
-                    emission,
-                    timescale,
-                    time,
-                    area: wkt,
-                }
-            }
-        ).then(response=> response.data);
-    }
+    const params = { ensemble_name, model, variable, emission, timescale, time, area: wkt };
+    return fetchAreaJSON(`${config.REACT_APP_PCEX_API_URL}/data`, params, wkt);
 }
 
 
-// Functions that access the hydrological APIs, "watershedStreams"
-// and "downstream". These accept a WKT point and return a geoJSON
-// description of streamflow upstream or downstream of the point.
- 
+// These queries use the same fixed streamflow ensemble. PCEX expects the
+// station as WKT and returns GeoJSON for the selected point.
 export function getWatershedStreams(point) {
-    // accepts only a specified point, gets data from the same
-    // set of files
-    return axios.get(
-    config.REACT_APP_PCEX_API_URL + "/streamflow/watershed_streams",
-        {
-            params: {
-                station: geoJSONtoWKT(point),
-                ensemble_name: "fraser_bccoast_watershed"
-            }
-        }
-    )
-    .then(response => response.data);
+    return fetchJSON(`${config.REACT_APP_PCEX_API_URL}/streamflow/watershed_streams`, {
+        station: geoJSONtoWKT(point),
+        ensemble_name: 'fraser_bccoast_watershed',
+    });
 }
 
 export function getDownstream(point) {
-    // accepts only a specified point, gets data from the same
-    // set of files
-    return axios.get(
-    config.REACT_APP_PCEX_API_URL + "/streamflow/downstream",
-        {
-            params: {
-                station: geoJSONtoWKT(point),
-                ensemble_name: "fraser_bccoast_watershed"
-            }
-        }
-    )
-    .then(response => response.data);
+    return fetchJSON(`${config.REACT_APP_PCEX_API_URL}/streamflow/downstream`, {
+        station: geoJSONtoWKT(point),
+        ensemble_name: 'fraser_bccoast_watershed',
+    });
 }
 
 
+// The PCEX watershed endpoint returns the area upstream of the selected point.
+// The outlet selector already supplies WKT. SCIP uses "watershed" for the
+// predefined regions in its dropdown, so this function is named getUpstream.
 export function getUpstream(point) {
-    //returns the area upstream of the selected point 
-    // (plus some extra data this app doesn't use)
-    // named "getUpstream" for this app even though the API is named
-    // watershed, because "watershed" has a more specific meaning in this
-    // app.
-    return axios.get(
-    config.REACT_APP_PCEX_API_URL + "/streamflow/watershed",
-        {
-            params: {
-                station: point,
-                ensemble_name: "fraser_bccoast_watershed"
-            }
-        }
-    )
-    .then(response => response.data);
+    return fetchJSON(`${config.REACT_APP_PCEX_API_URL}/streamflow/watershed`, {
+        station: point,
+        ensemble_name: 'fraser_bccoast_watershed',
+    });
 }

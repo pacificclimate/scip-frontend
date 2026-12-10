@@ -2,7 +2,7 @@ import config from '../config.js';
 // This file contains functions used to make metadata requests of the ncWMS server.
 // Actual map image requests are made by leaflet using leaflet's own code; the 
 // functions in this file are used by the user-facing components of MapControls.
-import axios from 'axios';
+import { fetchJSON } from './requests.js';
 
 
 export function getColourBarURL(palette="default", logscale= false) {
@@ -37,13 +37,7 @@ export function getNcwmsMinMax(file, variable) {
         height: 100
     };
     
-    return axios.get(
-        config.REACT_APP_NCWMS_URL,
-        {
-            params: params
-        }
-    )
-    .then(response => response.data);
+    return fetchJSON(config.REACT_APP_NCWMS_URL, params);
 }
 
 // returns the list of available colour palettes.
@@ -56,10 +50,5 @@ export function getNcwmsPalettes(file, variable) {
         layerName: "x/" + file + "/" + variable
     };
     
-    return axios.get(
-        config.REACT_APP_NCWMS_URL,
-        {
-            params: params
-        }
-    ).then(response => response.data.palettes);
+    return fetchJSON(config.REACT_APP_NCWMS_URL, params).then(response => response.palettes);
 }
