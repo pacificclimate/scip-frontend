@@ -4,7 +4,8 @@ import config from '../../config.js';
 // representing the watershed boundary (from watershed object), as well as
 // path to the sea and stream connectivity within the watershed (from PCEX API).
 
-import { BCBaseMap, EEZLayer, SetView } from 'pcic-react-leaflet-components';
+import { BCBaseMap, EEZLayer } from 'pcic-react-leaflet-components';
+import { useMemo } from 'react';
 import SimpleGeoJSON from '../SimpleGeoJSON/SimpleGeoJSON.jsx';
 import { WMSTileLayer } from 'react-leaflet';
 import OutletControl from './OutletControl.jsx';
@@ -39,27 +40,21 @@ function DataMap({regionBoundary, downstream, onSelectOutlet, selectedOutlet, da
       }
   } : null;
   
-  // WMSTileLayer does not update itself in response to updates made to the
-  // "layer" parameter, but does update in responds to changes made to
-  // parameters in the "params" objecf. Therefore, we need anything that
-  // might change over the course of a user session to be in this 
-  // object.
-  let wmsParams = dataset ? {
-    layers: `x${dataset.file}/${dataset.variable}`,
-    time: dataset.time,
-    styles: dataset.styles,
-    logscale: dataset.logscale,
-    }: {};
+  const { file, variable, time, styles, logscale } = dataset ?? {};
+  const indicator = indicatorOptions?.[variable];
 
+  // React-Leaflet redraws WMS tiles whenever the params object changes identity.
+  const wmsParams = useMemo(() => ({
+    layers: `x${file}/${variable}`,
+    time,
+    styles,
+    logscale,
+    ...(indicator && { colorscalerange: `${indicator.minimum},${indicator.maximum}` }),
+  }), [file, variable, time, styles, logscale, indicator]);
 
-    //check to see if we have expected minmax available for this indicator
-    if(dataset && indicatorOptions?.[dataset.variable]) {
-        wmsParams["colorscalerange"] =
-          `${indicatorOptions[dataset.variable].minimum},${indicatorOptions[dataset.variable].maximum}`;
-    }
-    else if (dataset) {
-        console.log(`WARNING: missing configuration data for indicator ${dataset.variable}`);
-    }
+  if (dataset && !indicator) {
+    console.log(`WARNING: missing configuration data for indicator ${variable}`);
+  }
 
   return (
     <div className="DataMap">
@@ -73,7 +68,6 @@ function DataMap({regionBoundary, downstream, onSelectOutlet, selectedOutlet, da
           maxBoundsViscosity={1.0}
         >
           <EEZLayer url={config.REACT_APP_EEZ_GEOJSON_URL} />
-          <SetView view={viewport}/>
           <SimpleGeoJSON data={boundaryFeature} fill={false} color="#000000"/>
           <SimpleGeoJSON data={downstreamFeature} fill={false} color="#6699FF"/>
           <OutletControl selectedOutlet={selectedOutlet} onSelectOutlet={onSelectOutlet} />

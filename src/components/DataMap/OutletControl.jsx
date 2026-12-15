@@ -2,13 +2,13 @@ import '@geoman-io/leaflet-geoman-free';
 import L from 'leaflet';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import Button from 'react-bootstrap/Button';
-import ButtonGroup from 'react-bootstrap/ButtonGroup';
+import { Circle, Trash } from 'react-bootstrap-icons';
 import { useMap } from 'react-leaflet';
+import './OutletControl.css';
 
 export default function OutletControl({ selectedOutlet, onSelectOutlet }) {
     const map = useMap();
-    const container = useMemo(() => L.DomUtil.create('div', 'leaflet-bar'), []);
+    const container = useMemo(() => L.DomUtil.create('div', 'leaflet-bar outlet-control'), []);
     const outletLayer = useRef(null);
     const [drawing, setDrawing] = useState(false);
 
@@ -60,14 +60,16 @@ export default function OutletControl({ selectedOutlet, onSelectOutlet }) {
     }
 
     return createPortal(
-        <ButtonGroup vertical aria-label="Map outlet controls">
-            <Button variant="light" size="sm" onClick={toggleDrawing} active={drawing} aria-pressed={drawing}>
-                Place outlet
-            </Button>
-            <Button variant="light" size="sm" onClick={() => onSelectOutlet(null)} disabled={!selectedOutlet}>
-                Remove outlet
-            </Button>
-        </ButtonGroup>,
+        <div role="group" aria-label="Map outlet controls">
+            <button type="button" title={drawing ? 'Cancel outlet placement' : 'Place outlet'}
+                aria-label="Place outlet" aria-pressed={drawing} onClick={toggleDrawing}>
+                <Circle size={16} aria-hidden="true" />
+            </button>
+            <button type="button" title="Remove outlet" aria-label="Remove outlet"
+                disabled={!selectedOutlet} onClick={() => onSelectOutlet(null)}>
+                <Trash size={16} aria-hidden="true" />
+            </button>
+        </div>,
         container,
     );
 }
