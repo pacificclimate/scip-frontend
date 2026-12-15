@@ -4,15 +4,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import _ from 'lodash';
-
-// this piecewise loading of plotly avoids an issue where loading
-// the whole thing at once crashes npm due to memory issues.
-// see https://prachij012017.medium.com/react-plotly-crashes-on-npm-start-41e2568ce6e3p
-import Plotly from 'plotly.js-dist-min';
+import Plotly from 'plotly.js';
 import createPlotlyComponent from 'react-plotly.js/factory';
 import GraphDownloadButton from '../GraphDownloadButton/GraphDownloadButton.jsx';
 import { makeGraphTimeseries } from '../../helpers/GraphHelpers.js';
 
+// The factory uses the smaller Plotly bundle configured in package.json.
 const Plot = createPlotlyComponent(Plotly);
 
 function DailyGraph({ annualData, variableInfo, graphMetadata }) {
@@ -28,14 +25,14 @@ function DailyGraph({ annualData, variableInfo, graphMetadata }) {
   const layout = {
     width: 500,
     height: 500,
-    title: variableInfo.representative.variable_description,
+    title: { text: variableInfo.representative.variable_description },
     xaxis: {
-      title: 'Month',
+      title: { text: 'Month' },
       tickvals: [15, 45, 75, 105, 135, 167, 197, 228, 259, 288, 319, 350],
       ticktext: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     },
     yaxis: {
-      title: yAxisTitle,
+      title: { text: yAxisTitle },
     },
   };
 
