@@ -61,7 +61,7 @@ function YearlyDataDisplay({
         )
         : 'Loading Available Datasets'}
       <br />
-      {longTermTimeSeries
+      {region && longTermTimeSeries
         ? (
           <LongTermAverageGraph
             longTermData={longTermTimeSeries}

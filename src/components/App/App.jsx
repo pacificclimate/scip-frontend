@@ -18,14 +18,13 @@ import {Container, Row, Col} from 'react-bootstrap';
 import DataDisplay from '../DataDisplay/DataDisplay.jsx';
 import MapDisplay from '../MapDisplay/MapDisplay.jsx';
 import AreaDisplay from '../AreaDisplay/AreaDisplay.jsx';
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import useStore from '../../store/useStore.js';
 import {getIndicatorMapOptions} from '../../data-services/public.js';
 import {getHelpTexts} from '../../data-services/public.js';
 
 function App() {
-  const [region, setRegion] = useState(null);
-  const [selectedOutlet, setSelectedOutlet] = useState(null);
+  const [{ region, selectedOutlet }, setSelection] = useState({ region: null, selectedOutlet: null });
 
 
   //load-once-per-app config files
@@ -39,12 +38,19 @@ function App() {
         getHelpTexts().then((texts) => storeHelp(texts));
     }, []);
 
-  function handleRegionChange(region, fromOutlet) {
-      setRegion(region);
-      if(!fromOutlet) {
-          setSelectedOutlet(null);
-      }
-  }
+  const handleRegionChange = useCallback((region, outlet = null) => {
+      setSelection(current => {
+          if (outlet && outlet !== current.selectedOutlet) return current;
+          return { region, selectedOutlet: outlet };
+      });
+  }, []);
+
+  const handleOutletChange = useCallback(outlet => {
+      setSelection(current => {
+          if (outlet === current.selectedOutlet) return current;
+          return { region: null, selectedOutlet: outlet };
+      });
+  }, []);
 
   return (
     <div className="App">
@@ -69,7 +75,7 @@ function App() {
           <Col lg={6} md={6}>
             <MapDisplay
               region={region}
-              onSelectOutlet={setSelectedOutlet}
+              onSelectOutlet={handleOutletChange}
               selectedOutlet={selectedOutlet}
             />
             <hr />

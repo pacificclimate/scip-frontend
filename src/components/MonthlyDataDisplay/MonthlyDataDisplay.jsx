@@ -65,7 +65,7 @@ function MonthlyDataDisplay({
         )
         : 'Loading Available Datasets'}
       <br />
-      {annualCycleTimeSeries
+      {region && annualCycleTimeSeries
         ? (
           <AnnualCycleGraph
             annualData={annualCycleTimeSeries}

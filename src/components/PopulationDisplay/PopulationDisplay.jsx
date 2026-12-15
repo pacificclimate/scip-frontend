@@ -16,7 +16,7 @@ function PopulationDisplay({region}) {
   return (
     <div className="PopulationDisplay">
         <br/>
-        { salmonPopulations ?
+        { region && salmonPopulations ?
             <PopulationTable
                 populations={salmonPopulations}
             />

@@ -59,12 +59,6 @@ function MapDisplay({region, onSelectOutlet, selectedOutlet}) {
   }, [region]);
   
 
-  function handleSelectOutlet(point) {
-      //just pass it up to the parent.
-      onSelectOutlet(point);
-  }
-
-
   function handleDatasetChange(dataset) {
       setMapDataset(dataset);
   }
@@ -75,7 +69,7 @@ function MapDisplay({region, onSelectOutlet, selectedOutlet}) {
         <DataMap
           regionBoundary={region ? region.boundary : null}
           downstream={downstream}
-          onSelectOutlet={handleSelectOutlet}
+          onSelectOutlet={onSelectOutlet}
           selectedOutlet={selectedOutlet}
           dataset={mapDataset}
         />

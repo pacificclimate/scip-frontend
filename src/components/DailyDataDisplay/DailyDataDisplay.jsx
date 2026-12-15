@@ -88,7 +88,7 @@ function DailyDataDisplay({
         )
         : 'Loading Available Datasets'}
       <br />
-      {dailyTimeSeries
+      {region && dailyTimeSeries
         ? (
           <DailyGraph
             annualData={dailyTimeSeries}
