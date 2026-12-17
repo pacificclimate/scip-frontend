@@ -4,16 +4,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import _ from 'lodash';
-import Plotly from 'plotly.js-dist-min';
+import Plotly from 'plotly.js';
 import createPlotlyComponent from 'react-plotly.js/factory';
 import { makeGraphData } from '../../helpers/GraphHelpers.js';
 import { unravelObject } from '../../helpers/APIDataHelpers.js';
 import GraphDownloadButton from '../GraphDownloadButton/GraphDownloadButton.jsx';
 
-// this piecewise loading of plotly avoids an issue where loading
-// the whole thing at once crashes npm due to memory issues.
-// see https://prachij012017.medium.com/react-plotly-crashes-on-npm-start-41e2568ce6e3p
-
+// The factory uses the smaller Plotly bundle configured in package.json.
 const Plot = createPlotlyComponent(Plotly);
 
 function LongTermAverageGraph({ longTermData, variableInfo, graphMetadata }) {
@@ -33,15 +30,15 @@ function LongTermAverageGraph({ longTermData, variableInfo, graphMetadata }) {
   const layout = {
     width: 700,
     height: 500,
-    title: graphTitle,
+    title: { text: graphTitle },
     xaxis: {
-      title: 'Year',
+      title: { text: 'Year' },
       type: 'date',
       tickvals: ['1970-01-01', '1990-01-01', '2010-01-01', '2030-01-01', '2050-01-01', '2070-01-01', '2090-01-01'],
       ticktext: ['1970', '1990', '2010', '2030', '2050', '2070', '2090'],
     },
     yaxis: {
-      title: yAxisTitle,
+      title: { text: yAxisTitle },
     },
   };
 

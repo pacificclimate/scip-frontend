@@ -24,7 +24,7 @@ function GraphDownloadButton({ data, layout, metadata }) {
     const blank = '\n';
 
     // make second table, which contains data
-    const header = csvRow(data[0].x, `${layout.title} (${data[0].text[0]})`);
+    const header = csvRow(data[0].x, `${layout.title.text} (${data[0].text[0]})`);
     const series = _.map(data, (s) => csvRow(s.y, s.name, 3));
     return [meta.join(''), blank, header, series.join('')];
   }
@@ -33,7 +33,7 @@ function GraphDownloadButton({ data, layout, metadata }) {
     // convert everything that isn't a letter, number, plus, minus, or
     // underscore into underscores
     const nonFilenameCharacters = /[^a-zA-Z0-9+_-]/g;
-    const filename = layout.title.replaceAll(nonFilenameCharacters, '_');
+    const filename = layout.title.text.replaceAll(nonFilenameCharacters, '_');
     return filename.concat('.csv');
   }
 

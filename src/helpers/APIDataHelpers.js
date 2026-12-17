@@ -1,10 +1,9 @@
 //functions for parsing and verifying data from the API
-import moment from 'moment/moment';
 import _ from 'lodash';
 
-//returns the year from a date formatted like "2022-09-24T01:40:44Z"
 export function yearFromExtendedDate(extended) {
-     return parseInt(moment(extended, moment.ISO_8601).utc().format('YYYY'));
+    const match = /^(\d{4})-\d{2}-\d{2}T(?:[01]\d|2[0-3]):\d{2}:\d{2}Z$/.exec(extended);
+    return match ? Number(match[1]) : NaN;
 }
 
 // converts an object whose properties are objects to an array of objects,
