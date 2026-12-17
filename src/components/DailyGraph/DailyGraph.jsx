@@ -10,7 +10,7 @@ import _ from 'lodash';
 // see https://prachij012017.medium.com/react-plotly-crashes-on-npm-start-41e2568ce6e3p
 import Plotly from 'plotly.js-dist-min';
 import createPlotlyComponent from 'react-plotly.js/factory';
-import GraphDownloadButton from '../GraphDownloadButton/GraphDownloadButton.js';
+import GraphDownloadButton from '../GraphDownloadButton/GraphDownloadButton.jsx';
 import { makeGraphTimeseries } from '../../helpers/GraphHelpers.js';
 
 const Plot = createPlotlyComponent(Plotly);

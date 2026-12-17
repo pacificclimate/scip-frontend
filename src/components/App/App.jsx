@@ -15,9 +15,9 @@ import './App.css';
 import pcic_logo from '../../assets/pcic_logo.png';
 
 import {Container, Row, Col} from 'react-bootstrap';
-import DataDisplay from '../DataDisplay/DataDisplay.js';
-import MapDisplay from '../MapDisplay/MapDisplay.js';
-import AreaDisplay from '../AreaDisplay/AreaDisplay.js';
+import DataDisplay from '../DataDisplay/DataDisplay.jsx';
+import MapDisplay from '../MapDisplay/MapDisplay.jsx';
+import AreaDisplay from '../AreaDisplay/AreaDisplay.jsx';
 import React, {useState, useEffect} from 'react';
 import useStore from '../../store/useStore.js';
 import {getIndicatorMapOptions} from '../../data-services/public.js';

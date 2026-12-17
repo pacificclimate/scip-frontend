@@ -3,7 +3,7 @@
 // for each, and passes any user changes of what is check to its parent via 
 // onChange.
 import React from 'react';
-import TaxonCheckbox from'./TaxonCheckbox.js'; 
+import TaxonCheckbox from'./TaxonCheckbox.jsx'; 
 import _ from 'lodash';
 
 import './TaxonSelector.css';

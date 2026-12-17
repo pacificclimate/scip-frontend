@@ -10,9 +10,9 @@ import _ from 'lodash';
 import useStore from '../../store/useStore.js';
 import { annualCycleDataRequest } from '../../data-services/pcex-backend.js';
 import { noGraphMessage, noCommasExperiment } from '../../helpers/GraphHelpers.js';
-import DailyGraph from '../DailyGraph/DailyGraph.js';
-import VariableSelector from '../selectors/VariableSelector.js';
-import ClimatologySelector from '../selectors/ClimatologySelector.js';
+import DailyGraph from '../DailyGraph/DailyGraph.jsx';
+import VariableSelector from '../selectors/VariableSelector.jsx';
+import ClimatologySelector from '../selectors/ClimatologySelector.jsx';
 
 function DailyDataDisplay({
   region, rasterMetadata, model, emission,

@@ -12,9 +12,9 @@
 // App and passes it to its child DataMap.
 
 import './MapDisplay.css';
-import DataMap from '../DataMap/DataMap.js'
+import DataMap from '../DataMap/DataMap.jsx'
 import {getDownstream} from '../../data-services/pcex-backend.js'
-import MapControls from '../MapControls/MapControls.js';
+import MapControls from '../MapControls/MapControls.jsx';
 import React, {useState, useEffect} from 'react';
 import {validPoint} from '../../helpers/GeographyHelpers.js';
 

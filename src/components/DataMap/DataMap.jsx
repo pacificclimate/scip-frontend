@@ -5,7 +5,7 @@ import config from '../../config.js';
 // path to the sea and stream connectivity within the watershed (from PCEX API).
 
 import { BCBaseMap, EEZLayer, SetView } from 'pcic-react-leaflet-components';
-import SimpleGeoJSON from '../SimpleGeoJSON/SimpleGeoJSON.js';
+import SimpleGeoJSON from '../SimpleGeoJSON/SimpleGeoJSON.jsx';
 import { WMSTileLayer, FeatureGroup } from 'react-leaflet';
 import { EditControl } from 'react-leaflet-draw';
 import {useState} from 'react';

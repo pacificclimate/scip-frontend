@@ -12,16 +12,16 @@ import Button from 'react-bootstrap/Button';
 import {getMetadata, flattenMetadata} from '../../data-services/pcex-backend.js';
 import _ from 'lodash';
 
-import NextTimestampButton from './NextTimestampButton.js';
-import PreviousTimestampButton from './PreviousTimestampButton.js';
-import NextClimatologyButton from './NextClimatologyButton.js';
-import PreviousClimatologyButton from './PreviousClimatologyButton.js';
-import ColourLegend from './ColourLegend.js';
+import NextTimestampButton from './NextTimestampButton.jsx';
+import PreviousTimestampButton from './PreviousTimestampButton.jsx';
+import NextClimatologyButton from './NextClimatologyButton.jsx';
+import PreviousClimatologyButton from './PreviousClimatologyButton.jsx';
+import ColourLegend from './ColourLegend.jsx';
 import LogScaleCheckbox from './LogScaleCheckbox';
 import PaletteSelector from './PaletteSelector';
 import OpacitySlider from './OpacitySlider';
 
-import InfoPopup from '../InfoPopup/InfoPopup.js';
+import InfoPopup from '../InfoPopup/InfoPopup.jsx';
 
 import './MapControls.css';
 

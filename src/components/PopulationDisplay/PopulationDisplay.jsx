@@ -1,7 +1,7 @@
 import React, {useState, useEffect} from 'react';
 import {getSalmonPopulation} from '../../data-services/scip-backend.js'
 import {noGraphMessage} from '../../helpers/GraphHelpers.js'
-import {PopulationTable} from '../PopulationTable/PopulationTable.js';
+import {PopulationTable} from '../PopulationTable/PopulationTable.jsx';
 
 function PopulationDisplay({region}) {
     const [salmonPopulations, setSalmonPopulations] = useState(null);
