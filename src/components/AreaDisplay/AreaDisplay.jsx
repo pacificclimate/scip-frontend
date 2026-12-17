@@ -102,15 +102,22 @@ function AreaDisplay({onChangeRegion, region, selectedOutlet}) {
 
 
   useEffect(() => {
-      //if the user has selected an outlet, fetch its upstream area
-      if(selectedOutlet){
-          getUpstream(selectedOutlet).then(
-            data => {
-              setUpstream(parseUpstream(data));
-            }
-          );
-      }
-  }, [selectedOutlet]);
+      if (!selectedOutlet) return;
+
+      // Ignore responses for outlets the user has since replaced or cleared.
+      let requestIsCurrent = true;
+      getUpstream(selectedOutlet).then(data => {
+          if (!requestIsCurrent) return;
+          setSelectedConservationUnit(null);
+          setSelectedWatershed(null);
+          setSelectedBasin(null);
+          onChangeRegion(parseUpstream(data), selectedOutlet);
+      });
+
+      return () => {
+          requestIsCurrent = false;
+      };
+  }, [onChangeRegion, selectedOutlet]);
 
   // update selectable watersheds and conservation units in dropdowns.
   // called when either the selected taxon or the selected basin is changed - 
@@ -186,7 +193,7 @@ function collateRegions(regions, whitelist) {
     const basin = findRegion("basin", event.value);
     
     setSelectedBasin(event);
-    onChangeRegion(basin, false);
+    onChangeRegion(basin);
     setSelectedWatershed(null);
     setSelectedConservationUnit(null); 
   }
@@ -196,22 +203,14 @@ function collateRegions(regions, whitelist) {
     const watershed = findRegion("watershed", event.value);
     setSelectedWatershed(event);
     setSelectedConservationUnit(null);
-    onChangeRegion(watershed, false);
+    onChangeRegion(watershed);
   }
   
   function setConservationUnit(event) {
     const cu = findRegion("conservationUnit", event.value);
     setSelectedConservationUnit(event);
     setSelectedWatershed(null);
-    onChangeRegion(cu, false);
-  }
-  
-  function setUpstream(upstream) {
-    //search for region.
-      setSelectedConservationUnit(null);
-      setSelectedWatershed(null);
-      setSelectedBasin(null);
-      onChangeRegion(upstream, true);
+    onChangeRegion(cu);
   }
 
   return (
@@ -259,8 +258,8 @@ function collateRegions(regions, whitelist) {
                 <Col/>
             </Row>
           </Container>
-      Select a region either using the circle marker tool on the map to place a
-      marker and select everything upstream of it or by name from the dropdown menus above.
+      Choose Place outlet and click the map to select the upstream area. Use Remove outlet
+      to clear it, or select a region by name from the dropdown menus above.
       The downstream path, if known, is marked in blue. The selected watershed is outlined in black.
     </div>
   );
